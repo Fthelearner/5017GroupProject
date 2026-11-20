@@ -1,0 +1,9 @@
+{
+  "description": "篡改 baseline 的动量 lookback: 20 -> 21",
+  "detected_changes": [
+    "config"
+  ],
+  "original_manifest_hash": "3cd1ff832b28367ad3478b40a27a3abeaa46d8284ab8e075c0d47ee1c393fa07",
+  "tampered_recomputed_hash": "041665d42e48826a7018153cc7d2a95dd782dc3dbde1695676a72c0eba9ef581",
+  "hash_matches": false
+}

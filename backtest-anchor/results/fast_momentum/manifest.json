@@ -1,0 +1,57 @@
+{
+  "code": {
+    "hash": "00a866eb8d7ba23fa33cc89e473db05d0ae56b2cd33b347ba76358073cfc4002"
+  },
+  "config": {
+    "cost_model": {
+      "commission_bps": 2,
+      "slippage_bps": 2,
+      "spread_bps": 1
+    },
+    "periods_per_year": 252,
+    "rebalance": "daily",
+    "strategies": [
+      {
+        "name": "momentum",
+        "params": {
+          "lookback": 10,
+          "threshold": 0.0
+        }
+      },
+      {
+        "name": "mean_reversion",
+        "params": {
+          "entry_z": 1.0,
+          "window": 10
+        }
+      }
+    ],
+    "strategy_weights": {
+      "mean_reversion": 0.5,
+      "momentum": 0.5
+    }
+  },
+  "config_hash": "a7af48f4ab5452bdd9c11cadcaffcb6ba2ad25502cf39e5952e4d85e1032826d",
+  "created_at_utc": "2026-11-19T18:47:09.566487+00:00",
+  "data": {
+    "dataset_id": "prices",
+    "hash": "cb067566800d728355f4a71171e9b767893b8856f631362a17f93b15043f233c",
+    "version": "v1"
+  },
+  "environment": {
+    "architecture": "AMD64",
+    "dependencies_hash": "0cbf7ce8667dd3527a21d19b67134393a24530500dadfaa386afbfa425292c54",
+    "platform": "win32",
+    "python_version": "3.14.7"
+  },
+  "manifest_hash": "1f334c095c990e340bef1228ca944e8624c9d5df6a83543aba218cd7b2490982",
+  "outputs": {
+    "equity_curve.csv": "67d163f93734273fbb6ed1697e49310eff75d680c50e6c89950fe07698854b24",
+    "fills.csv": "447cef183d3e152de1c9c85e241dd4f5f8b8c9adea45be210c0703c457bcd8a6",
+    "metrics.json": "859261ab62e1ba2ebb6e681f6f8ea924fa3e989b9777215159967d1213927bae",
+    "orders.csv": "d256bb749cc0f4c4ce4f7a81014b46ca46262413515cb3b63e0f2fc7b65a4b56",
+    "trade_log.csv": "29ecf55c38122f220770c5a39b2d200a8bdde57007c1a59ee0907a2c66de5e15"
+  },
+  "run_id": "fast_momentum",
+  "schema_version": "1.0"
+}

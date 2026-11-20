@@ -1,0 +1,74 @@
+{
+  "generated_at_utc": "2026-11-19T18:47:08.104337+00:00",
+  "scenarios": [
+    {
+      "name": "baseline",
+      "description": "基准：动量(20) + 均值回归(10)，各 50%，成本 5bps",
+      "metrics": {
+        "annualized_return": 0.041024149711,
+        "annualized_volatility": 0.280457900828,
+        "max_drawdown": -0.226985203695,
+        "sharpe_ratio": 0.146275607106,
+        "total_return": 0.100457675323
+      },
+      "manifest_hash": "3cd1ff832b28367ad3478b40a27a3abeaa46d8284ab8e075c0d47ee1c393fa07"
+    },
+    {
+      "name": "momentum_only",
+      "description": "仅动量策略（lookback 20）",
+      "metrics": {
+        "annualized_return": -0.141890164279,
+        "annualized_volatility": 0.279739699085,
+        "max_drawdown": -0.41318546137,
+        "sharpe_ratio": -0.507222123792,
+        "total_return": -0.30534564672
+      },
+      "manifest_hash": "a4018ca01ed4e166da824c58426d182e31cecd5dfe349127fde840a80ecd5024"
+    },
+    {
+      "name": "mean_reversion_only",
+      "description": "仅均值回归策略（window 10, z=1.0）",
+      "metrics": {
+        "annualized_return": 0.074985100607,
+        "annualized_volatility": 0.254494678337,
+        "max_drawdown": -0.239503182515,
+        "sharpe_ratio": 0.294643098617,
+        "total_return": 0.187866750045
+      },
+      "manifest_hash": "0b16947ff89f436b2ecfc37ac4775a7edf6536485737ec952da1f86881716aea"
+    },
+    {
+      "name": "fast_momentum",
+      "description": "短窗口动量（lookback 10）+ 均值回归",
+      "metrics": {
+        "annualized_return": -0.01121442173,
+        "annualized_volatility": 0.270384952049,
+        "max_drawdown": -0.278015116971,
+        "sharpe_ratio": -0.041475761298,
+        "total_return": -0.02649454541
+      },
+      "manifest_hash": "1f334c095c990e340bef1228ca944e8624c9d5df6a83543aba218cd7b2490982"
+    },
+    {
+      "name": "high_cost",
+      "description": "高交易成本（20bps vs 基准 5bps）",
+      "metrics": {
+        "annualized_return": -0.183440078524,
+        "annualized_volatility": 0.276399790298,
+        "max_drawdown": -0.44274369328,
+        "sharpe_ratio": -0.66367661975,
+        "total_return": -0.382768954772
+      },
+      "manifest_hash": "8be274df306250f623d22a4c8e7b739be91d328d70ac424c12d9405e081954b2"
+    }
+  ],
+  "tamper_detection": {
+    "description": "篡改 baseline 的动量 lookback: 20 -> 21",
+    "detected_changes": [
+      "config"
+    ],
+    "original_manifest_hash": "3cd1ff832b28367ad3478b40a27a3abeaa46d8284ab8e075c0d47ee1c393fa07",
+    "tampered_recomputed_hash": "041665d42e48826a7018153cc7d2a95dd782dc3dbde1695676a72c0eba9ef581",
+    "hash_matches": false
+  }
+}
