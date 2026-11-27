@@ -27,6 +27,7 @@ contract ManifestRegistry {
         string calldata runId,
         string calldata storageRef
     ) external {
+        require(anchors[manifestHash].anchorer == address(0), "manifest already anchored");
         anchors[manifestHash] = Anchor(msg.sender, block.timestamp, runId, storageRef);
         emit ManifestAnchored(manifestHash, msg.sender, block.timestamp, runId, storageRef);
     }

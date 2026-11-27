@@ -1,72 +1,83 @@
-# backtest-anchor
+# Backtest Anchor
 
-区块链锚定的多策略组合回测与执行框架（MSBD5017 Trade 轨道）。
+The publisher seals the exact prices, configuration, engine source, runtime, and five outputs for each run. The auditor obtains the expected digest from an independently retained log checkpoint or a verified on-chain commitment. The auditor uses a trusted checkout to rerun the calculation and compares the SHA-256 hash of each output. [Evaluation and raw measurements](audit-results/README.md)
 
-将每次回测运行的完整上下文（数据、代码、参数、输出）通过 SHA-256 提交为运行清单
-`manifest.json`，再把清单哈希锚定到链上 Solidity 注册合约；CLI 验证器可独立复现与检测篡改。
+## Setup
 
-## 目录结构
-
-```
-engine/       回测引擎（backtester / portfolio / metrics / cost）
-strategies/   策略（momentum / mean_reversion）
-data/         版本化数据（prices_v1.csv，冻结不可变）
-manifest/     清单与哈希（canonical / hashing / manifest）
-contracts/    Solidity 注册合约 ManifestRegistry.sol
-chain/        链上交互（编译 / 部署 / anchor）
-cli/          anchor 命令
-run.py        离线流水线（回测 -> 输出 -> 清单）
-verify.py     验证与篡改检测
-demo.py       中期汇报演示脚本
-```
-
-## 安装依赖
+Run the commands from `backtest-anchor/`. The project was tested with CPython 3.13.7 and 3.14.0.
 
 ```bash
-pip install -r requirements.txt
+python3.13 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
 
-## 快速开始
+Run packaging and independent replay use the four pinned packages in `requirements-replay.txt`. The first contract compilation downloads Solidity 0.8.20. To install the compiler in the project directory, run the following commands.
 
 ```bash
-# 1) 生成合成数据（只需一次）
-python data/generate_data.py
-
-# 2) 离线回测：数据 -> 回测 -> 输出 -> 清单
-python run.py --run-id demo-001 --out-dir runs/demo-001
-
-# 3) 回测 + 上链锚定（默认 eth_tester 内存链，无需外部节点）
-python -m cli.anchor --run-id demo-001
-
-# 4) 中期汇报演示（回测 -> 上链 -> 篡改检测 -> 验证通过）
-python demo.py
-
-# 5) 跑多组场景，产出 JSON + 可视化到 results/
-python experiments.py
+mkdir -p .solcx
+export SOLCX_BINARY_PATH="$PWD/.solcx"
+python -c "import solcx; solcx.install_solc('0.8.20')"
 ```
 
-> 功能与链路说明见 [demo-explanation.md](demo-explanation.md)。
-> 各组结果的意义解读见 [results/results_analysis.md](results/results_analysis.md)。
-
-若要指向本地 anvil/hardhat 节点（持久链、跨进程验证）：
+## Publish and Rerun Independently
 
 ```bash
-anvil &   # 或 npx hardhat node
-ETH_RPC_URL=http://127.0.0.1:8545 python -m cli.anchor --run-id demo-001
+python -m cli.audit run runs/market-01 --market
+python -m cli.audit run runs/synthetic-01
+python -m cli.audit log-append runs/audit.sqlite3 runs/market-01 runs/synthetic-01 > runs/witness-01.json
 ```
 
-## 核心概念
+`--market` uses 182 frozen UTC daily closes for BTC-USD and ETH-USD from January through June 2024 and sets 365 periods per year. A run uses the original synthetic prices by default. Use `--data` to supply a CSV with a `date` column and one price column per asset. Use `--config` to supply JSON strategy settings. The run bundle records the effective configuration with defaults applied. The engine supports daily rebalancing. Dates must be unique and increasing, and prices must be positive and finite.
 
-- **manifest_hash**：覆盖 data/code/config/outputs/environment 的确定性哈希（不含
-  run_id/时间戳），相同输入必得相同哈希，任何改动都会改变哈希。
-- **上链只存 32 字节哈希**，完整运行包留在链下（`runs/<run_id>/`）。
-- **篡改检测**：`verify.py` 重算各组件哈希并定位被改组件（data / code / config / output:*）。
+The auditor retains `witness-01.json` independently, receives the run bundle and database, and runs the following commands from a trusted checkout in a separate environment. This example uses the same relative paths for the received files.
 
-## 评估指标（对应 Proposal）
+```bash
+python -m cli.audit log-check runs/audit.sqlite3 runs/witness-01.json > runs/verified-01.json
+MARKET_DIGEST=$(python -c 'import json; print(json.load(open("runs/verified-01.json"))["manifest_hashes"][0])')
+python -m cli.audit rerun runs/market-01 --expect "$MARKET_DIGEST"
+```
 
-| 指标 | 如何获得 |
-|------|----------|
-| 复现性 | 同一配置重复运行 manifest_hash 一致（见 `demo.py` 或对比两次 `run.py`） |
-| 篡改检出 | `demo.py` STEP 3 改参数被定位为 `config` |
-| 验证耗时 | 计时 `verify_integrity` |
-| gas 消耗 | `anchor gas`（demo/CLI 输出），实测约 117k（含冷 SSTORE + 字符串存储） |
+- Exit 0 with `exact` indicates that the environment and all five outputs match.
+- Exit 2 with `environment_drift` indicates that all outputs match and lists the environment differences.
+- Exit 1 identifies an artifact, commitment, source, or execution failure.
+
+The auditor executes the engine from the trusted checkout and checks it against the bundle's `source/` snapshot. Git checks out the source and frozen market data with LF line endings. The manifest digest binds the run ID, declared timestamp, data provenance, runtime package versions, and file inventory. The publisher declares the bundle timestamp. The block containing the commitment supplies the on-chain timestamp. A SQLite checkpoint contains the entry count and hash-chain head. Later appends leave the witnessed prefix verifiable.
+
+## Commit a Batch On Chain
+
+The market study uses local Py-EVM. It records a trial plan, runs four selection-period and four holdout configurations, commits one Merkle root, and replays each run before recording an independent attestation.
+
+```bash
+python market_study.py --out runs/market-study
+```
+
+To verify a batch across processes, start a local Anvil node in a separate terminal with `anvil --host 127.0.0.1`. The first batch deploys a registry. A subsequent batch can reuse that deployment with `--registry`.
+
+```bash
+python -m cli.audit batch-commit runs/market-01 runs/synthetic-01 --rpc http://127.0.0.1:8545 > runs/batch-01.json
+python -m cli.audit batch-proof runs/batch-01.json runs/market-01 > runs/market-proof.json
+```
+
+Provide the auditor with an independently approved chain ID, registry address, and publisher address. The local demo reads the addresses from the deployment output. On an RPC provider that supports the finalized block tag, add `--finalized` to require that the commitment block has finalized.
+
+```bash
+AUDIT_REGISTRY=$(python -c 'import json; print(json.load(open("runs/batch-01.json"))["commitment"]["registry"])')
+AUDIT_PUBLISHER=$(python -c 'import json; print(json.load(open("runs/batch-01.json"))["commitment"]["publisher"])')
+python -m cli.audit batch-check runs/market-proof.json --rpc http://127.0.0.1:8545 \
+  --chain-id 31337 --registry "$AUDIT_REGISTRY" --publisher "$AUDIT_PUBLISHER" > runs/chain-verified.json
+CHAIN_DIGEST=$(python -c 'import json; print(json.load(open("runs/chain-verified.json"))["manifest_hash"])')
+python -m cli.audit rerun runs/market-01 --expect "$CHAIN_DIGEST"
+```
+
+## Tests and Benchmarks
+
+```bash
+python -m unittest discover -s tests -v
+python benchmark.py --sizes 1 16 64 --repeats 3 --out runs/benchmark.json
+python fee_quote.py runs/benchmark.json --out runs/fee-quotes.json
+```
+
+The benchmark compares the three commitment methods on matching bundles. It records bundle generation and replay time, commitment and verification time, storage, and gas. The fee script uses public RPC reads to estimate fees from the current Ethereum and Base rates and Base's gas oracle. It prices representative synthetic transaction payloads. [Coinbase candles](https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-candles) · [Base network fees](https://docs.base.org/specifications/transactions/network-fees)
+
+Run the original synthetic-data demo with `python demo.py`. [Original scenario analysis](results/results_analysis.md)

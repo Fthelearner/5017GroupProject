@@ -1,53 +1,56 @@
-# MSBD5017 课程项目：区块链锚定的多策略组合回测与执行框架
+# Blockchain-Anchored Multi-Strategy Portfolio Backtesting
 
-> **轨道**：Trade
-> **题目**：Blockchain-Anchored Multi-Strategy Portfolio Back-testing & Execution Framework
-> **小组成员**：CHEN, Yongfan; LI, Linglang; WU, Biyang
+**MSBD5017 Trade Track**
 
-本项目构建一个多策略组合回测引擎，将每次回测的完整上下文（数据、代码、参数、输出）通过 SHA-256
-提交为运行清单，并把清单哈希锚定到链上 Solidity 注册合约，实现**可复现、可审计、不可篡改**的回测验证。
+**Team members** CHEN, Yongfan · LI, Linglang · WU, Biyang
 
-## 目录结构
+The project lets third-party auditors reproduce a reported strategy backtest. The publisher seals the market data, effective configuration, source files, runtime and outputs in a run bundle. The auditor checks a digest obtained from an independently retained SQLite checkpoint or a verified on-chain Merkle batch, then reruns the calculation using a trusted checkout.
 
+The evaluation uses frozen Coinbase market data and a fixed parameter grid with a separate holdout window. It measures tamper detection, independent replay, and the costs of append-only logging, individual on-chain commitments, and batch commitments. [Evaluation and raw measurements](backtest-anchor/audit-results/README.md)
+
+## Repository Structure
+
+```text
+materials/
+  proposal/             Course requirements and proposal
+  schedule/             System design and project roadmap
+  midterm/              Midterm report
+backtest-anchor/
+  engine/               Backtest engine
+  strategies/           Momentum and mean-reversion strategies
+  data/                 Frozen synthetic fixture
+  market_data/          Frozen Coinbase fixture and provenance
+  manifest/             Manifest serialization and hashing
+  contracts/            Solidity registries
+  chain/                Deployment and receipt verification
+  cli/                  Run publishing and audit commands
+  tests/                Regression and adversarial checks
+  audit-results/        Audit evaluation and raw measurements
+  results/              Original synthetic experiments
 ```
-5017pj/
-├── materials/
-│   ├── proposal/                     # 课程要求 + 项目提案
-│   │   ├── MSBD5017 Project Tracks - Data - Trade - Token.docx
-│   │   └── proposal.docx
-│   ├── schedule/                     # 设计文档 + 执行计划
-│   │   ├── design-document.md        # 详细设计文档
-│   │   └── roadmap.md                # 时间线与三人分工
-│   └── midterm/                      # 中期汇报
-│       └── midterm-report.md         # 中期报告
-└── backtest-anchor/                  # 代码与实验
-    ├── README.md                     # 代码说明与快速开始
-    ├── demo-explanation.md           # Demo 功能与链路说明
-    ├── results/                      # 实验结果（JSON + 可视化）
-    │   └── results_analysis.md       # 各组结果的意义解读
-    ├── engine/  strategies/  data/   # 回测引擎 / 策略 / 数据
-    ├── manifest/  contracts/  chain/ # 清单哈希 / 合约 / 链上交互
-    └── ...
-```
 
-## 快速导航
-
-| 想看什么 | 去哪里 |
-|----------|--------|
-| 项目提案与研究问题 | [materials/proposal/proposal.docx](materials/proposal/proposal.docx) |
-| 系统详细设计 | [materials/schedule/design-document.md](materials/schedule/design-document.md) |
-| 时间线与分工 | [materials/schedule/roadmap.md](materials/schedule/roadmap.md) |
-| 中期报告 | [materials/midterm/midterm-report.md](materials/midterm/midterm-report.md) |
-| 代码快速开始 | [backtest-anchor/README.md](backtest-anchor/README.md) |
-| Demo 功能与链路 | [backtest-anchor/demo-explanation.md](backtest-anchor/demo-explanation.md) |
-| 实验结果解读 | [backtest-anchor/results/results_analysis.md](backtest-anchor/results/results_analysis.md) |
-
-## 运行 Demo
+## Quick Start
 
 ```bash
 cd backtest-anchor
-pip install -r requirements.txt
-python data/generate_data.py     # 生成数据（一次）
-python demo.py                   # 一键演示：回测 → 上链 → 篡改检测 → 验证
-python experiments.py            # 跑 5 组场景 + 篡改检测，产出 results/
+python3.13 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python market_study.py --out runs/market-study
+python -m unittest discover -s tests -v
 ```
+
+The demo records eight market-data trials. It commits the ordered batch on a local EVM, checks each proof and rerun, then records an attestation from a separate account. [Setup, deployment, and testing](backtest-anchor/README.md)
+
+## Project Documents
+
+| Document | Description |
+| --- | --- |
+| [Proposal](materials/proposal/proposal.docx) | Research question and project scope |
+| [System design](materials/schedule/design-document.md) | Original design |
+| [Roadmap](materials/schedule/roadmap.md) | Milestones and team workstreams |
+| [Midterm report](materials/midterm/midterm-report.md) | Midterm implementation and results |
+| [CLI runbook](backtest-anchor/README.md) | Setup, independent reruns, and batch verification |
+| [Audit evaluation](backtest-anchor/audit-results/README.md) | Real-market study, adversarial cases, and benchmarks |
+| [Original demo](backtest-anchor/demo-explanation.md) | Synthetic-data demonstration |
+| [Synthetic results](backtest-anchor/results/results_analysis.md) | Original scenario analysis |

@@ -1,0 +1,3 @@
+*.py text eol=lf
+/market_data/*.csv text eol=lf
+/market_data/*.json text eol=lf

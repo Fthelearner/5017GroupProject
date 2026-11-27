@@ -1,0 +1,82 @@
+{
+  "anvil": "1.4.4",
+  "different_python_rerun": {
+    "changes": [],
+    "environment_changes": {
+      "python_version": {
+        "auditor": "3.14.0",
+        "published": "3.13.7"
+      }
+    },
+    "manifest_hash": "f8bd86bf3b85de9467a75444d1179b24e8808c0387f7bdda530fcb1a45358412",
+    "outputs_reproduced": 5,
+    "rerun_outputs": {
+      "equity_curve.csv": "7818b290c852f7ad55bfe336130e5177671dde63640777a518709c3eea9fea27",
+      "fills.csv": "02efb81c43dfaf68cf4364446de3e9d7759023aa284aaaa205356bc6704eb964",
+      "metrics.json": "7bb60506bc3b10a85f4ed7d728556731cb7c1afb55b8145f52f5434591a2a4f9",
+      "orders.csv": "461f56479ba1b59551dbfac1823a47221fe4ff952aab3369e584fb2997e5d2ae",
+      "trade_log.csv": "274226f13421708653b1627a1680b3eb07f5b41ad20d64c11ddacedd2ff73e40"
+    },
+    "run_id": "market",
+    "status": "environment_drift"
+  },
+  "evm_fork": "prague",
+  "local_batch_gas": 46599,
+  "local_commit": {
+    "block_hash": "0x968af4a18781280b03e9ce465276ed7ad45ac15c7bdea0198c4b80ba96983b5a",
+    "block_number": 2,
+    "chain_id": 31337,
+    "count": 2,
+    "genesis_hash": "0x31d824fc35fd28ff4738fbf372f05cfc7f8c40b2cec0562813ce31f5fcb41217",
+    "publisher": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "registry": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+    "root": "5566b1e83397972a5adf3e29718bb6834cbf258fbd399e5000b5115f433d94a1",
+    "tx_hash": "0xd8e1175b2c48e2f1ca156a7071a406494f5522906dbfd49abc29ed668af71937"
+  },
+  "market_independent_rerun": {
+    "changes": [],
+    "environment_changes": {},
+    "manifest_hash": "f8bd86bf3b85de9467a75444d1179b24e8808c0387f7bdda530fcb1a45358412",
+    "outputs_reproduced": 5,
+    "rerun_outputs": {
+      "equity_curve.csv": "7818b290c852f7ad55bfe336130e5177671dde63640777a518709c3eea9fea27",
+      "fills.csv": "02efb81c43dfaf68cf4364446de3e9d7759023aa284aaaa205356bc6704eb964",
+      "metrics.json": "7bb60506bc3b10a85f4ed7d728556731cb7c1afb55b8145f52f5434591a2a4f9",
+      "orders.csv": "461f56479ba1b59551dbfac1823a47221fe4ff952aab3369e584fb2997e5d2ae",
+      "trade_log.csv": "274226f13421708653b1627a1680b3eb07f5b41ad20d64c11ddacedd2ff73e40"
+    },
+    "run_id": "market",
+    "status": "exact"
+  },
+  "rejected_result_edit": {
+    "changes": [
+      "outputs/metrics.json"
+    ],
+    "manifest_hash": "f8bd86bf3b85de9467a75444d1179b24e8808c0387f7bdda530fcb1a45358412",
+    "run_id": "market",
+    "status": "integrity_failed"
+  },
+  "rejected_wrong_chain": {
+    "detail": "proof belongs to a different chain, registry or publisher",
+    "status": "error"
+  },
+  "synthetic_rerun": {
+    "changes": [],
+    "environment_changes": {},
+    "manifest_hash": "e7fb4120a73e2171d3f07938e35545673799726839d7ef31e27e293f8823e3b7",
+    "outputs_reproduced": 5,
+    "rerun_outputs": {
+      "equity_curve.csv": "94fd96080756b685904a6e0158f31d5844b9315838baf1ad6d1c6aeef3401930",
+      "fills.csv": "9b07c3c177590cd1689944637a1b22dc183e7f673a0c5df2942a21d8759fb39e",
+      "metrics.json": "202e1e18af51bce34dfd9cdee60deb2b95bb39afc040d3957dc4b0808e80f871",
+      "orders.csv": "dbc8e3ffbe4b2dfdfb19b7e38ed6a157a3f4f64f4767e7e163a03600939c5cc2",
+      "trade_log.csv": "88da491a7da96ceb6e2c2cdf5db241d4cb2dd7e887868fea43cc8839e47c5721"
+    },
+    "run_id": "synthetic",
+    "status": "exact"
+  },
+  "witness": {
+    "count": 2,
+    "head": "5874743d8ea7a82f4bed49e48cdd4d76abbffcfa4b9c80235a270856782c1a46"
+  }
+}

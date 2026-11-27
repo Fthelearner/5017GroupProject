@@ -1,0 +1,115 @@
+{
+  "attestation_gas_used": 49217,
+  "exact_reruns": 8,
+  "local_auditor": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+  "local_batch": {
+    "block_hash": "0x52cdc54a4a7ea13ac85c185d514255f1bf1d29b93979438694b2ae0864033257",
+    "block_number": 2,
+    "chain_id": 131277322940537,
+    "count": 8,
+    "gas_used": 46611,
+    "genesis_hash": "0x658283a514d2aa4a24073054ec28a08ca95b69c7fe70291f542fc93020cf48a0",
+    "publisher": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+    "registry": "0xF2E246BB76DF876Cef8b38ae84130F4F55De395b",
+    "root": "655cff34a9952249da566eda5ea2708236286dd5eb492f1aae802eb3094f5cd2",
+    "tx_hash": "0x243632231cdffa96b94189356b571432eb9387ef6e7e3dbe59263ea1f2b2bfd6"
+  },
+  "omission_detected": "publication omits or adds trials relative to the retained plan",
+  "output_files_per_run": 5,
+  "plan_sha256": "52440a3a7e30a02a4f50db68dca9851b2a2ea379d91b66d57ff26d4e3a4cbc5e",
+  "selected_lookback": 20,
+  "trials": [
+    {
+      "annualized_return": -0.184932891883,
+      "annualized_volatility": 0.484536446895,
+      "lookback": 5,
+      "manifest_hash": "7ad353d28977a0ff10443451a48587daad6f5efdc0197e5a79c46807f213885b",
+      "max_drawdown": -0.202363577698,
+      "run_id": "selection-5",
+      "sharpe_ratio": -0.381669723852,
+      "total_return": -0.049703415471,
+      "window": "selection"
+    },
+    {
+      "annualized_return": -0.210847148024,
+      "annualized_volatility": 0.465990431357,
+      "lookback": 10,
+      "manifest_hash": "82c3f4329c2c4a91fb0503cf7db42c9cdde9c0b6b5eedfe9617f728385929ac2",
+      "max_drawdown": -0.196276606064,
+      "run_id": "selection-10",
+      "sharpe_ratio": -0.452470981884,
+      "total_return": -0.057327755445,
+      "window": "selection"
+    },
+    {
+      "annualized_return": 0.186091654969,
+      "annualized_volatility": 0.441780094904,
+      "lookback": 20,
+      "manifest_hash": "5a2fe950a4cd9a605b984bd2ce19f7a06dd81f1decc4b5f3464d6a52ef5ada66",
+      "max_drawdown": -0.19313071754,
+      "run_id": "selection-20",
+      "sharpe_ratio": 0.421231416071,
+      "total_return": 0.043467186811,
+      "window": "selection"
+    },
+    {
+      "annualized_return": 0.144337343208,
+      "annualized_volatility": 0.44719865725,
+      "lookback": 40,
+      "manifest_hash": "4cbc6602d7f83f902c323d5d474474b792466a0856f38c0df9185e2f61acbb0d",
+      "max_drawdown": -0.19313071754,
+      "run_id": "selection-40",
+      "sharpe_ratio": 0.322758892202,
+      "total_return": 0.034185423166,
+      "window": "selection"
+    },
+    {
+      "annualized_return": 0.189076136257,
+      "annualized_volatility": 0.489183769787,
+      "lookback": 5,
+      "manifest_hash": "f5c242909a212a9275477d0a57cede75d6f670bfd9bb2eb888d6fd9cb1a9cb16",
+      "max_drawdown": -0.200214823367,
+      "run_id": "holdout-5",
+      "sharpe_ratio": 0.386513510739,
+      "total_return": 0.044121172393,
+      "window": "holdout"
+    },
+    {
+      "annualized_return": 0.253610371116,
+      "annualized_volatility": 0.437743548893,
+      "lookback": 10,
+      "manifest_hash": "a08aef995fe2584b21450745f2786d54ca54d097af9e999e33be69d242ac86c6",
+      "max_drawdown": -0.143583524475,
+      "run_id": "holdout-10",
+      "sharpe_ratio": 0.579358329226,
+      "total_return": 0.057970137688,
+      "window": "holdout"
+    },
+    {
+      "annualized_return": 0.107295812637,
+      "annualized_volatility": 0.349908358181,
+      "lookback": 20,
+      "manifest_hash": "35b6d2c383f6fd9e15fa7f5675252692a0f1286f1f6b6955650e39a6beeb0764",
+      "max_drawdown": -0.136808492398,
+      "run_id": "holdout-20",
+      "sharpe_ratio": 0.30663975332,
+      "total_return": 0.025735996963,
+      "window": "holdout"
+    },
+    {
+      "annualized_return": -0.198942465735,
+      "annualized_volatility": 0.311816962562,
+      "lookback": 40,
+      "manifest_hash": "7cff34ba13c3f6c3e059fff3ee5f67853822f849e2d388431e23d383372b9b26",
+      "max_drawdown": -0.147763080367,
+      "run_id": "holdout-40",
+      "sharpe_ratio": -0.63801040232,
+      "total_return": -0.053802249685,
+      "window": "holdout"
+    }
+  ],
+  "witness": {
+    "count": 8,
+    "head": "81466c575690fad04e39a2ba8d3e2ecca2af093ed8b0d8c36246f002354e9b42"
+  }
+}
