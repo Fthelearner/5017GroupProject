@@ -1,0 +1,19 @@
+{
+  "csv_sha256": "525e3259d7d4490ea74976d80f9e37148a61878b774755e54399b4d1371c7460",
+  "documentation": "https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-candles",
+  "end_exclusive_utc": "2024-07-01",
+  "field": "close, USD",
+  "granularity_seconds": 86400,
+  "kind": "real_market",
+  "products": [
+    "BTC-USD",
+    "ETH-USD"
+  ],
+  "requests": [
+    "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2024-01-01T00%3A00%3A00%2B00%3A00&end=2024-07-01T00%3A00%3A00%2B00%3A00&granularity=86400",
+    "https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2024-01-01T00%3A00%3A00%2B00%3A00&end=2024-07-01T00%3A00%3A00%2B00%3A00&granularity=86400"
+  ],
+  "rows": 182,
+  "source": "Coinbase Exchange public product candles",
+  "start_inclusive_utc": "2024-01-01"
+}

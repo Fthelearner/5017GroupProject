@@ -1,0 +1,286 @@
+{
+  "dataset_sha256": "525e3259d7d4490ea74976d80f9e37148a61878b774755e54399b4d1371c7460",
+  "selection_rule": "highest selection-window sharpe_ratio, ties to the smaller lookback",
+  "trials": [
+    {
+      "config": {
+        "cost_model": {
+          "commission_bps": 2.0,
+          "slippage_bps": 2.0,
+          "spread_bps": 1.0
+        },
+        "periods_per_year": 365,
+        "rebalance": "daily",
+        "strategies": [
+          {
+            "name": "momentum",
+            "params": {
+              "lookback": 5,
+              "threshold": 0.0
+            }
+          },
+          {
+            "name": "mean_reversion",
+            "params": {
+              "entry_z": 1.0,
+              "window": 10
+            }
+          }
+        ],
+        "strategy_weights": {
+          "mean_reversion": 0.5,
+          "momentum": 0.5
+        }
+      },
+      "csv_sha256": "095291a7654384341588680b82b925d1d56e8aef0ed70eb49490573f196164c1",
+      "lookback": 5,
+      "run_id": "selection-5",
+      "window": "selection"
+    },
+    {
+      "config": {
+        "cost_model": {
+          "commission_bps": 2.0,
+          "slippage_bps": 2.0,
+          "spread_bps": 1.0
+        },
+        "periods_per_year": 365,
+        "rebalance": "daily",
+        "strategies": [
+          {
+            "name": "momentum",
+            "params": {
+              "lookback": 10,
+              "threshold": 0.0
+            }
+          },
+          {
+            "name": "mean_reversion",
+            "params": {
+              "entry_z": 1.0,
+              "window": 10
+            }
+          }
+        ],
+        "strategy_weights": {
+          "mean_reversion": 0.5,
+          "momentum": 0.5
+        }
+      },
+      "csv_sha256": "095291a7654384341588680b82b925d1d56e8aef0ed70eb49490573f196164c1",
+      "lookback": 10,
+      "run_id": "selection-10",
+      "window": "selection"
+    },
+    {
+      "config": {
+        "cost_model": {
+          "commission_bps": 2.0,
+          "slippage_bps": 2.0,
+          "spread_bps": 1.0
+        },
+        "periods_per_year": 365,
+        "rebalance": "daily",
+        "strategies": [
+          {
+            "name": "momentum",
+            "params": {
+              "lookback": 20,
+              "threshold": 0.0
+            }
+          },
+          {
+            "name": "mean_reversion",
+            "params": {
+              "entry_z": 1.0,
+              "window": 10
+            }
+          }
+        ],
+        "strategy_weights": {
+          "mean_reversion": 0.5,
+          "momentum": 0.5
+        }
+      },
+      "csv_sha256": "095291a7654384341588680b82b925d1d56e8aef0ed70eb49490573f196164c1",
+      "lookback": 20,
+      "run_id": "selection-20",
+      "window": "selection"
+    },
+    {
+      "config": {
+        "cost_model": {
+          "commission_bps": 2.0,
+          "slippage_bps": 2.0,
+          "spread_bps": 1.0
+        },
+        "periods_per_year": 365,
+        "rebalance": "daily",
+        "strategies": [
+          {
+            "name": "momentum",
+            "params": {
+              "lookback": 40,
+              "threshold": 0.0
+            }
+          },
+          {
+            "name": "mean_reversion",
+            "params": {
+              "entry_z": 1.0,
+              "window": 10
+            }
+          }
+        ],
+        "strategy_weights": {
+          "mean_reversion": 0.5,
+          "momentum": 0.5
+        }
+      },
+      "csv_sha256": "095291a7654384341588680b82b925d1d56e8aef0ed70eb49490573f196164c1",
+      "lookback": 40,
+      "run_id": "selection-40",
+      "window": "selection"
+    },
+    {
+      "config": {
+        "cost_model": {
+          "commission_bps": 2.0,
+          "slippage_bps": 2.0,
+          "spread_bps": 1.0
+        },
+        "periods_per_year": 365,
+        "rebalance": "daily",
+        "strategies": [
+          {
+            "name": "momentum",
+            "params": {
+              "lookback": 5,
+              "threshold": 0.0
+            }
+          },
+          {
+            "name": "mean_reversion",
+            "params": {
+              "entry_z": 1.0,
+              "window": 10
+            }
+          }
+        ],
+        "strategy_weights": {
+          "mean_reversion": 0.5,
+          "momentum": 0.5
+        }
+      },
+      "csv_sha256": "746aa0674439037d7519b1d37f29403e85875f530493b436acca329d1346e483",
+      "lookback": 5,
+      "run_id": "holdout-5",
+      "window": "holdout"
+    },
+    {
+      "config": {
+        "cost_model": {
+          "commission_bps": 2.0,
+          "slippage_bps": 2.0,
+          "spread_bps": 1.0
+        },
+        "periods_per_year": 365,
+        "rebalance": "daily",
+        "strategies": [
+          {
+            "name": "momentum",
+            "params": {
+              "lookback": 10,
+              "threshold": 0.0
+            }
+          },
+          {
+            "name": "mean_reversion",
+            "params": {
+              "entry_z": 1.0,
+              "window": 10
+            }
+          }
+        ],
+        "strategy_weights": {
+          "mean_reversion": 0.5,
+          "momentum": 0.5
+        }
+      },
+      "csv_sha256": "746aa0674439037d7519b1d37f29403e85875f530493b436acca329d1346e483",
+      "lookback": 10,
+      "run_id": "holdout-10",
+      "window": "holdout"
+    },
+    {
+      "config": {
+        "cost_model": {
+          "commission_bps": 2.0,
+          "slippage_bps": 2.0,
+          "spread_bps": 1.0
+        },
+        "periods_per_year": 365,
+        "rebalance": "daily",
+        "strategies": [
+          {
+            "name": "momentum",
+            "params": {
+              "lookback": 20,
+              "threshold": 0.0
+            }
+          },
+          {
+            "name": "mean_reversion",
+            "params": {
+              "entry_z": 1.0,
+              "window": 10
+            }
+          }
+        ],
+        "strategy_weights": {
+          "mean_reversion": 0.5,
+          "momentum": 0.5
+        }
+      },
+      "csv_sha256": "746aa0674439037d7519b1d37f29403e85875f530493b436acca329d1346e483",
+      "lookback": 20,
+      "run_id": "holdout-20",
+      "window": "holdout"
+    },
+    {
+      "config": {
+        "cost_model": {
+          "commission_bps": 2.0,
+          "slippage_bps": 2.0,
+          "spread_bps": 1.0
+        },
+        "periods_per_year": 365,
+        "rebalance": "daily",
+        "strategies": [
+          {
+            "name": "momentum",
+            "params": {
+              "lookback": 40,
+              "threshold": 0.0
+            }
+          },
+          {
+            "name": "mean_reversion",
+            "params": {
+              "entry_z": 1.0,
+              "window": 10
+            }
+          }
+        ],
+        "strategy_weights": {
+          "mean_reversion": 0.5,
+          "momentum": 0.5
+        }
+      },
+      "csv_sha256": "746aa0674439037d7519b1d37f29403e85875f530493b436acca329d1346e483",
+      "lookback": 40,
+      "run_id": "holdout-40",
+      "window": "holdout"
+    }
+  ]
+}

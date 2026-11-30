@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
 import pandas as pd
+import numpy as np
 
 from config import DEFAULT_CONFIG, build_strategies
 from engine.backtester import run_backtest
@@ -45,12 +46,38 @@ def collect_environment() -> dict:
 
 def write_outputs(result, out_dir: Path) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
-    result.equity_curve.to_csv(out_dir / "equity_curve.csv", float_format="%.12f")
-    result.orders.to_csv(out_dir / "orders.csv", index=False, float_format="%.12f")
-    result.fills.to_csv(out_dir / "fills.csv", index=False, float_format="%.12f")
-    result.trade_log.to_csv(out_dir / "trade_log.csv", index=False, float_format="%.12f")
-    with open(out_dir / "metrics.json", "w", encoding="utf-8") as f:
-        json.dump(result.metrics, f, sort_keys=True, indent=2)
+    csv_options = {"float_format": "%.12f", "lineterminator": "\n"}
+    result.equity_curve.to_csv(out_dir / "equity_curve.csv", **csv_options)
+    result.orders.to_csv(out_dir / "orders.csv", index=False, **csv_options)
+    result.fills.to_csv(out_dir / "fills.csv", index=False, **csv_options)
+    result.trade_log.to_csv(out_dir / "trade_log.csv", index=False, **csv_options)
+    with open(out_dir / "metrics.json", "w", encoding="utf-8", newline="\n") as f:
+        json.dump(result.metrics, f, sort_keys=True, indent=2, allow_nan=False)
+
+
+def execute_backtest(config: dict, data_path, out_dir: Path) -> None:
+    prices = load_prices(data_path)
+    if (
+        prices.empty
+        or not isinstance(prices.index, pd.DatetimeIndex)
+        or prices.index.hasnans
+        or not prices.index.is_unique
+        or not prices.index.is_monotonic_increasing
+        or not (prices.index == prices.index.normalize()).all()
+    ):
+        raise ValueError("prices must have unique, increasing daily dates and at least one asset")
+    values = prices.to_numpy(dtype=float)
+    if not np.isfinite(values).all() or (values <= 0).any():
+        raise ValueError("prices must be finite and positive")
+    result = run_backtest(
+        prices,
+        build_strategies(config),
+        config["strategy_weights"],
+        config["cost_model"],
+        config.get("rebalance", "daily"),
+        config.get("periods_per_year", 252),
+    )
+    write_outputs(result, out_dir)
 
 
 def run_offline(config: dict, run_id: str, out_dir, data_dir=None, code_dirs=None) -> dict:
@@ -60,17 +87,7 @@ def run_offline(config: dict, run_id: str, out_dir, data_dir=None, code_dirs=Non
     ]
     out_dir = Path(out_dir)
 
-    prices = load_prices()
-    strategies = build_strategies(config)
-    result = run_backtest(
-        prices,
-        strategies,
-        config["strategy_weights"],
-        config["cost_model"],
-        config.get("rebalance", "daily"),
-        config.get("periods_per_year", 252),
-    )
-    write_outputs(result, out_dir)
+    execute_backtest(config, data_dir / DATA_CSV.name, out_dir)
 
     environment = collect_environment()
     created_at = datetime.now(timezone.utc).isoformat()

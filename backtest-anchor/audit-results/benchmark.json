@@ -1,0 +1,443 @@
+{
+  "dataset": {
+    "csv_sha256": "525e3259d7d4490ea74976d80f9e37148a61878b774755e54399b4d1371c7460",
+    "documentation": "https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-candles",
+    "end_exclusive_utc": "2024-07-01",
+    "field": "close, USD",
+    "granularity_seconds": 86400,
+    "kind": "real_market",
+    "products": [
+      "BTC-USD",
+      "ETH-USD"
+    ],
+    "requests": [
+      "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2024-01-01T00%3A00%3A00%2B00%3A00&end=2024-07-01T00%3A00%3A00%2B00%3A00&granularity=86400",
+      "https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2024-01-01T00%3A00%3A00%2B00%3A00&end=2024-07-01T00%3A00%3A00%2B00%3A00&granularity=86400"
+    ],
+    "rows": 182,
+    "source": "Coinbase Exchange public product candles",
+    "start_inclusive_utc": "2024-01-01"
+  },
+  "environment": {
+    "architecture": "arm64",
+    "eth_tester": "0.14.0b1",
+    "evm_fork": "prague",
+    "implementation": "CPython",
+    "mac_or_kernel_release": "25.6.0",
+    "packages": {
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "python-dateutil": "4.0.0",
+      "tzdata": "2026.6"
+    },
+    "platform": "darwin",
+    "py_evm": "0.12.1b1",
+    "python_version": "3.13.7",
+    "solc": "0.8.20",
+    "sqlite": "3.53.0",
+    "web3": "8.0.0"
+  },
+  "measured_at_utc": "2026-11-27T09:57:37.413915+00:00",
+  "repeats": 3,
+  "workloads": [
+    {
+      "median": {
+        "append_only": {
+          "commit_ms": 0.5792079900857061,
+          "database_bytes": 12288,
+          "verify_ms": 0.1469590060878545,
+          "witness_bytes": 85
+        },
+        "batch": {
+          "commit_ms": 12.433790980139747,
+          "deployment_gas": 332054,
+          "event_payload_bytes": 128,
+          "execution_gas": 46611,
+          "index_bytes": 589,
+          "logical_state_bytes": 32,
+          "one_proof_bytes": 609,
+          "transaction_count": 1,
+          "verify_ms": 3.1037500011734664
+        },
+        "bundle_build_ms": 30.783708003582433,
+        "bundle_bytes": 62699,
+        "independent_rerun_ms": 27.363790984963998,
+        "runs_verified": 1,
+        "single_transaction_per_run": {
+          "commit_ms": 12.899124994874,
+          "deployment_gas": 515675,
+          "event_payload_bytes": 320,
+          "execution_gas": 117208,
+          "logical_state_bytes": 128,
+          "transaction_count": 1,
+          "verify_ms": 2.5238340022042394
+        }
+      },
+      "runs": 1,
+      "samples": [
+        {
+          "append_only": {
+            "commit_ms": 0.5829999863635749,
+            "database_bytes": 12288,
+            "verify_ms": 0.1469590060878545,
+            "witness_bytes": 85
+          },
+          "batch": {
+            "commit_ms": 12.625041010323912,
+            "deployment_gas": 332054,
+            "event_payload_bytes": 128,
+            "execution_gas": 46611,
+            "index_bytes": 589,
+            "logical_state_bytes": 32,
+            "one_proof_bytes": 609,
+            "transaction_count": 1,
+            "verify_ms": 4.099458979908377
+          },
+          "bundle_build_ms": 43.717708002077416,
+          "bundle_bytes": 62699,
+          "independent_rerun_ms": 27.363790984963998,
+          "runs_verified": 1,
+          "single_transaction_per_run": {
+            "commit_ms": 13.458500005071983,
+            "deployment_gas": 515675,
+            "event_payload_bytes": 320,
+            "execution_gas": 117208,
+            "logical_state_bytes": 128,
+            "transaction_count": 1,
+            "verify_ms": 3.1137499900069088
+          }
+        },
+        {
+          "append_only": {
+            "commit_ms": 0.5381669907364994,
+            "database_bytes": 12288,
+            "verify_ms": 0.1449999981559813,
+            "witness_bytes": 85
+          },
+          "batch": {
+            "commit_ms": 12.433790980139747,
+            "deployment_gas": 332054,
+            "event_payload_bytes": 128,
+            "execution_gas": 46599,
+            "index_bytes": 589,
+            "logical_state_bytes": 32,
+            "one_proof_bytes": 609,
+            "transaction_count": 1,
+            "verify_ms": 3.1037500011734664
+          },
+          "bundle_build_ms": 30.039958015549928,
+          "bundle_bytes": 62699,
+          "independent_rerun_ms": 27.32858300441876,
+          "runs_verified": 1,
+          "single_transaction_per_run": {
+            "commit_ms": 12.899124994874,
+            "deployment_gas": 515675,
+            "event_payload_bytes": 320,
+            "execution_gas": 117208,
+            "logical_state_bytes": 128,
+            "transaction_count": 1,
+            "verify_ms": 2.509375015506521
+          }
+        },
+        {
+          "append_only": {
+            "commit_ms": 0.5792079900857061,
+            "database_bytes": 12288,
+            "verify_ms": 0.16274998779408634,
+            "witness_bytes": 85
+          },
+          "batch": {
+            "commit_ms": 11.9619169854559,
+            "deployment_gas": 332054,
+            "event_payload_bytes": 128,
+            "execution_gas": 46611,
+            "index_bytes": 589,
+            "logical_state_bytes": 32,
+            "one_proof_bytes": 609,
+            "transaction_count": 1,
+            "verify_ms": 3.0422499985434115
+          },
+          "bundle_build_ms": 30.783708003582433,
+          "bundle_bytes": 62699,
+          "independent_rerun_ms": 27.987874986138195,
+          "runs_verified": 1,
+          "single_transaction_per_run": {
+            "commit_ms": 12.69054098520428,
+            "deployment_gas": 515675,
+            "event_payload_bytes": 320,
+            "execution_gas": 117208,
+            "logical_state_bytes": 128,
+            "transaction_count": 1,
+            "verify_ms": 2.5238340022042394
+          }
+        }
+      ]
+    },
+    {
+      "median": {
+        "append_only": {
+          "commit_ms": 0.5518749821931124,
+          "database_bytes": 12288,
+          "verify_ms": 0.17937502707354724,
+          "witness_bytes": 86
+        },
+        "batch": {
+          "commit_ms": 12.46529200579971,
+          "deployment_gas": 332054,
+          "event_payload_bytes": 128,
+          "execution_gas": 46611,
+          "index_bytes": 1596,
+          "logical_state_bytes": 32,
+          "one_proof_bytes": 878,
+          "transaction_count": 1,
+          "verify_ms": 3.1479999888688326
+        },
+        "bundle_build_ms": 475.87416699388996,
+        "bundle_bytes": 1003184,
+        "independent_rerun_ms": 437.7478329988662,
+        "runs_verified": 16,
+        "single_transaction_per_run": {
+          "commit_ms": 205.43729199562222,
+          "deployment_gas": 515675,
+          "event_payload_bytes": 5120,
+          "execution_gas": 1875316,
+          "logical_state_bytes": 2048,
+          "transaction_count": 16,
+          "verify_ms": 39.08074999344535
+        }
+      },
+      "runs": 16,
+      "samples": [
+        {
+          "append_only": {
+            "commit_ms": 0.5543340230360627,
+            "database_bytes": 12288,
+            "verify_ms": 0.17937502707354724,
+            "witness_bytes": 86
+          },
+          "batch": {
+            "commit_ms": 12.46529200579971,
+            "deployment_gas": 332054,
+            "event_payload_bytes": 128,
+            "execution_gas": 46611,
+            "index_bytes": 1596,
+            "logical_state_bytes": 32,
+            "one_proof_bytes": 878,
+            "transaction_count": 1,
+            "verify_ms": 3.1999170023482293
+          },
+          "bundle_build_ms": 475.87416699388996,
+          "bundle_bytes": 1003184,
+          "independent_rerun_ms": 427.0783750107512,
+          "runs_verified": 16,
+          "single_transaction_per_run": {
+            "commit_ms": 205.2595000131987,
+            "deployment_gas": 515675,
+            "event_payload_bytes": 5120,
+            "execution_gas": 1875328,
+            "logical_state_bytes": 2048,
+            "transaction_count": 16,
+            "verify_ms": 40.5531249998603
+          }
+        },
+        {
+          "append_only": {
+            "commit_ms": 0.5041670228820294,
+            "database_bytes": 12288,
+            "verify_ms": 0.15816700761206448,
+            "witness_bytes": 86
+          },
+          "batch": {
+            "commit_ms": 12.528541992651299,
+            "deployment_gas": 332054,
+            "event_payload_bytes": 128,
+            "execution_gas": 46611,
+            "index_bytes": 1596,
+            "logical_state_bytes": 32,
+            "one_proof_bytes": 878,
+            "transaction_count": 1,
+            "verify_ms": 2.9947089788038284
+          },
+          "bundle_build_ms": 566.6643750155345,
+          "bundle_bytes": 1003184,
+          "independent_rerun_ms": 437.7478329988662,
+          "runs_verified": 16,
+          "single_transaction_per_run": {
+            "commit_ms": 205.43729199562222,
+            "deployment_gas": 515675,
+            "event_payload_bytes": 5120,
+            "execution_gas": 1875316,
+            "logical_state_bytes": 2048,
+            "transaction_count": 16,
+            "verify_ms": 39.08074999344535
+          }
+        },
+        {
+          "append_only": {
+            "commit_ms": 0.5518749821931124,
+            "database_bytes": 12288,
+            "verify_ms": 0.18154201097786427,
+            "witness_bytes": 86
+          },
+          "batch": {
+            "commit_ms": 12.384000001475215,
+            "deployment_gas": 332054,
+            "event_payload_bytes": 128,
+            "execution_gas": 46611,
+            "index_bytes": 1596,
+            "logical_state_bytes": 32,
+            "one_proof_bytes": 878,
+            "transaction_count": 1,
+            "verify_ms": 3.1479999888688326
+          },
+          "bundle_build_ms": 467.78695899411105,
+          "bundle_bytes": 1003184,
+          "independent_rerun_ms": 445.72570800664835,
+          "runs_verified": 16,
+          "single_transaction_per_run": {
+            "commit_ms": 208.4877910092473,
+            "deployment_gas": 515675,
+            "event_payload_bytes": 5120,
+            "execution_gas": 1875304,
+            "logical_state_bytes": 2048,
+            "transaction_count": 16,
+            "verify_ms": 39.080707996618
+          }
+        }
+      ]
+    },
+    {
+      "median": {
+        "append_only": {
+          "commit_ms": 0.6924999761395156,
+          "database_bytes": 36864,
+          "verify_ms": 0.2501250128261745,
+          "witness_bytes": 86
+        },
+        "batch": {
+          "commit_ms": 13.251875003334135,
+          "deployment_gas": 332054,
+          "event_payload_bytes": 128,
+          "execution_gas": 46611,
+          "index_bytes": 4812,
+          "logical_state_bytes": 32,
+          "one_proof_bytes": 1012,
+          "transaction_count": 1,
+          "verify_ms": 3.1885000062175095
+        },
+        "bundle_build_ms": 1901.5371249988675,
+        "bundle_bytes": 4012736,
+        "independent_rerun_ms": 1780.7459999748971,
+        "runs_verified": 64,
+        "single_transaction_per_run": {
+          "commit_ms": 856.7957080085762,
+          "deployment_gas": 515675,
+          "event_payload_bytes": 20480,
+          "execution_gas": 7501216,
+          "logical_state_bytes": 8192,
+          "transaction_count": 64,
+          "verify_ms": 161.99591601616703
+        }
+      },
+      "runs": 64,
+      "samples": [
+        {
+          "append_only": {
+            "commit_ms": 0.7100000220816582,
+            "database_bytes": 36864,
+            "verify_ms": 0.2614170080050826,
+            "witness_bytes": 86
+          },
+          "batch": {
+            "commit_ms": 13.251875003334135,
+            "deployment_gas": 332054,
+            "event_payload_bytes": 128,
+            "execution_gas": 46611,
+            "index_bytes": 4812,
+            "logical_state_bytes": 32,
+            "one_proof_bytes": 1012,
+            "transaction_count": 1,
+            "verify_ms": 3.2157920068129897
+          },
+          "bundle_build_ms": 1855.363042006502,
+          "bundle_bytes": 4012736,
+          "independent_rerun_ms": 1766.5206660167314,
+          "runs_verified": 64,
+          "single_transaction_per_run": {
+            "commit_ms": 858.5593340103514,
+            "deployment_gas": 515675,
+            "event_payload_bytes": 20480,
+            "execution_gas": 7501216,
+            "logical_state_bytes": 8192,
+            "transaction_count": 64,
+            "verify_ms": 179.19037499814294
+          }
+        },
+        {
+          "append_only": {
+            "commit_ms": 0.6476659909822047,
+            "database_bytes": 36864,
+            "verify_ms": 0.23929201415739954,
+            "witness_bytes": 86
+          },
+          "batch": {
+            "commit_ms": 12.386459013214335,
+            "deployment_gas": 332054,
+            "event_payload_bytes": 128,
+            "execution_gas": 46611,
+            "index_bytes": 4812,
+            "logical_state_bytes": 32,
+            "one_proof_bytes": 1012,
+            "transaction_count": 1,
+            "verify_ms": 3.0314589967019856
+          },
+          "bundle_build_ms": 1901.5371249988675,
+          "bundle_bytes": 4012736,
+          "independent_rerun_ms": 1780.7459999748971,
+          "runs_verified": 64,
+          "single_transaction_per_run": {
+            "commit_ms": 852.316458011046,
+            "deployment_gas": 515675,
+            "event_payload_bytes": 20480,
+            "execution_gas": 7501228,
+            "logical_state_bytes": 8192,
+            "transaction_count": 64,
+            "verify_ms": 161.29241700400598
+          }
+        },
+        {
+          "append_only": {
+            "commit_ms": 0.6924999761395156,
+            "database_bytes": 36864,
+            "verify_ms": 0.2501250128261745,
+            "witness_bytes": 86
+          },
+          "batch": {
+            "commit_ms": 13.282458996400237,
+            "deployment_gas": 332054,
+            "event_payload_bytes": 128,
+            "execution_gas": 46611,
+            "index_bytes": 4812,
+            "logical_state_bytes": 32,
+            "one_proof_bytes": 1012,
+            "transaction_count": 1,
+            "verify_ms": 3.1885000062175095
+          },
+          "bundle_build_ms": 1903.5181250073947,
+          "bundle_bytes": 4012736,
+          "independent_rerun_ms": 1782.4974580144044,
+          "runs_verified": 64,
+          "single_transaction_per_run": {
+            "commit_ms": 856.7957080085762,
+            "deployment_gas": 515675,
+            "event_payload_bytes": 20480,
+            "execution_gas": 7501168,
+            "logical_state_bytes": 8192,
+            "transaction_count": 64,
+            "verify_ms": 161.99591601616703
+          }
+        }
+      ]
+    }
+  ]
+}
